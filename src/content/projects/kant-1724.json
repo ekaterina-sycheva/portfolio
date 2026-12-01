@@ -2,7 +2,7 @@
   "slug": "kant-1724",
   "title": "Kant 1724",
   "discipline": "Brand Identity",
-  "year": "",
+  "year": "2024",
   "description": "The visual metaphor of the logo is based on the principle of rotation, a reference to the revolution Immanuel Kant brought to philosophy. According to Kant, space and time are two a priori forms of sensibility. We perceive the world through these forms, which frame our experience of reality. This idea informed the central element of the identity: a container that frames the typography.\n\nThe container is derived from a geometric representation of Minkowski spacetime, combining two cones and a plane. These shapes merge to form the graphic container and are also used to construct the Kant lettering.\n\nThe merchandise explores sensory perception through sound (a wind chime), smell (a scented candle), taste (a chocolate bar and a mug), and touch (a T-shirt). Thermochromic ink introduces a visual interaction: inscriptions become visible through contact with hands, hot tea, sunlight or the heat of a candle.",
   "additionalDescription": "Award: X International Biennial “Baltic Design 2024” — Third-Degree Diploma.",
   "cover": "/images/kant-1724/cover.png",
@@ -36,7 +36,7 @@
       "alt": "Kant 1724 scented candle packaging"
     }
   ],
-  "published": false,
+  "published": true,
   "order": 100,
   "seoDescription": "Kant 1724 brand identity by Ekaterina Sycheva, inspired by Kant’s philosophy, Minkowski spacetime and sensory perception. Baltic Design 2024 award."
 }
