@@ -1,0 +1,22 @@
+{
+  "name": "identity-atlas",
+  "version": "0.4.0",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "type": "module",
+  "description": "Visual research toolkit for graphic designers by Ekaterina Sycheva",
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "test": "node scripts/build-standalone.mjs && node --test tests/*.test.mjs",
+    "check": "node scripts/check.mjs",
+    "standalone": "node scripts/build-standalone.mjs"
+  },
+  "devDependencies": {
+    "jszip": "3.10.1",
+    "pptxgenjs": "4.0.1",
+    "@napi-rs/canvas": "0.1.100",
+    "pdfjs-dist": "5.6.205"
+  }
+}

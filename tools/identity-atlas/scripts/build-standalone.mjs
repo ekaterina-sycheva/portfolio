@@ -1,0 +1,20 @@
+import fs from 'node:fs';
+import path from 'node:path';
+const root=path.resolve(import.meta.dirname,'..'),dist=path.resolve(root,'../../public/identity-atlas'),release=path.join(root,'test-results');
+fs.mkdirSync(release,{recursive:true});
+const read=name=>fs.readFileSync(path.join(dist,name),'utf8');
+const names=['domain','progress','workflow-ui','color','storage','pdf','ai','archive','assets','export','ai-ui','app'];
+let code='const __atlasModules={};\n';
+for(const name of names){let s=read(name+'.js'),exports=[];for(const m of s.matchAll(/export\s+(?:async\s+)?(?:function|class|const|let)\s+(\w+)/g))exports.push(m[1]);
+  s=s.replace(/import\s*\{([^}]+)\}\s*from\s*['"]\.\/([\w-]+)\.js['"];?/g,(_,bindings,module)=>'const {'+bindings.replace(/\s+as\s+/g,':')+'}=__atlasModules['+JSON.stringify(module)+'];');
+  s=s.replace(/export\s+(?=(?:async\s+)?(?:function|class|const|let))/g,'').replaceAll('import.meta.url','document.baseURI');
+  code+=`__atlasModules[${JSON.stringify(name)}]=(()=>{\n${s}\nreturn {${exports.join(',')}};})();\n`;
+}
+const color=read('color.js').replace(/import .*?;\n/,'const ALGORITHM="oklab-alpha-kmeans-1";\n').replaceAll('export ','');
+const worker=read('color.worker.js').replace(/import .*?;\n/,'');
+const preamble=`globalThis.ATLAS_FONT_BASE64=${JSON.stringify(fs.readFileSync(path.join(dist,'fonts/InterVariable.ttf')).toString('base64'))};\nglobalThis.ATLAS_WORKER_SOURCE=${JSON.stringify(color+worker)};\n`;
+const css=read('styles.css').replace("url('./fonts/InterVariable.woff2')",`url('data:font/woff2;base64,${fs.readFileSync(path.join(dist,'fonts/InterVariable.woff2')).toString('base64')}')`);
+let html=read('index.html').replace('<link rel="stylesheet" href="./styles.css">',()=>`<style>${css}</style>`).replace('  <script type="module" src="./app.js"></script>','');
+const libs=read('vendor/export-libs.js');
+html=html.replace('</body>',()=>`<script>${libs.replace(/<\/script/gi,'<\\/script')}</script>\n<script>${(preamble+code).replace(/<\/script/gi,'<\\/script')}</script>\n</body>`);
+const dest=path.join(release,'Identity_Atlas.html');fs.writeFileSync(dest,html);fs.writeFileSync(path.join(release,'standalone-check.js'),preamble+code);console.log(JSON.stringify({file:dest,size:fs.statSync(dest).size}));
